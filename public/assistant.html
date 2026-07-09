@@ -5,54 +5,248 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>职场对话画像与交涉建议</title>
     <style>
-      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin: 0; background: #f7f7f9; }
-      .container { max-width: 800px; margin: 0 auto; padding: 16px; }
-      header { margin-bottom: 16px; }
-      h1 { font-size: 20px; margin: 0 0 8px; }
-      .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-      .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-      .thumb { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; }
-      .actions { display: flex; gap: 8px; }
-      button { padding: 8px 12px; border-radius: 6px; border: 1px solid #e5e7eb; background: #111827; color: #fff; cursor: pointer; }
-      button[disabled] { opacity: 0.6; cursor: not-allowed; }
-      input, select { padding: 8px; border: 1px solid #e5e7eb; border-radius: 6px; }
-      .label { font-size: 13px; color: #374151; margin-bottom: 6px; }
-      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; }
-      .disclaimer { color: #6b7280; font-size: 12px; }
-      .copy { background: #2563eb; border-color: #1d4ed8; }
+      :root {
+        --ink: #111827;
+        --sub: #6b7280;
+        --line: #e5e7eb;
+        --blue: #2563eb;
+        --blue-dark: #1d4ed8;
+        --bg: #f7f7f9;
+        --green: #16a34a;
+        --green-bg: #f0fdf4;
+        --red: #dc2626;
+        --red-bg: #fef2f2;
+        --amber: #b45309;
+        --amber-bg: #fffbeb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .container { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* header */
+      header { margin-bottom: 18px; }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 4px;
+        margin-bottom: 10px; color: var(--blue); text-decoration: none;
+        font-size: 14px; font-weight: 500;
+      }
+      h1 { font-size: 21px; margin: 0 0 6px; }
+      .subtitle { color: var(--sub); font-size: 13px; line-height: 1.6; }
+
+      /* cards */
+      .card {
+        background: #fff; border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; margin-bottom: 16px;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+      }
+      .section-heading {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; font-weight: 600; margin: 0 0 12px;
+      }
+      .section-heading .n {
+        flex: none; width: 22px; height: 22px; border-radius: 50%;
+        background: var(--ink); color: #fff; font-size: 12px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .field { margin-bottom: 16px; }
+      .field:last-child { margin-bottom: 0; }
+      .label { font-size: 13px; color: #374151; margin-bottom: 6px; font-weight: 500; }
+      .hint { font-size: 12px; color: var(--sub); margin-top: 6px; }
+
+      /* segmented control */
+      .segmented {
+        display: inline-flex; background: #f1f2f4; border-radius: 10px; padding: 3px;
+        gap: 2px;
+      }
+      .segmented button {
+        border: none; background: transparent; color: var(--sub);
+        font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 8px;
+        cursor: pointer;
+      }
+      .segmented button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(16,24,40,0.08); }
+
+      /* inputs */
+      textarea, input[type="text"] {
+        width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+        font-size: 14px; font-family: inherit; color: var(--ink); background: #fff;
+      }
+      textarea:focus, input[type="text"]:focus, select:focus { outline: 2px solid #bfdbfe; border-color: var(--blue); }
+      select {
+        width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+        font-size: 14px; background: #fff; color: var(--ink);
+      }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+
+      /* dropzone */
+      .dropzone {
+        border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 24px 16px;
+        text-align: center; cursor: pointer; background: #fafbfc; transition: border-color .15s, background .15s;
+      }
+      .dropzone.dragover { border-color: var(--blue); background: #eff6ff; }
+      .dropzone .icon { font-size: 26px; margin-bottom: 6px; }
+      .dropzone .main { font-size: 14px; color: var(--ink); font-weight: 500; }
+      .dropzone .sub { font-size: 12px; color: var(--sub); margin-top: 4px; }
+      .dropzone input[type="file"] { display: none; }
+
+      .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .thumb-wrap { position: relative; width: 84px; height: 84px; }
+      .thumb { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+      .thumb-remove {
+        position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
+        background: var(--ink); color: #fff; border: 2px solid #fff; font-size: 12px; line-height: 1;
+        cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .file-count { font-size: 12px; color: var(--sub); margin-top: 8px; }
+      .file-count.ok { color: var(--green); }
+
+      /* scenes as chips */
+      .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 6px; background: #f1f2f4;
+        border-radius: 999px; padding: 5px 6px 5px 12px; font-size: 12px; color: var(--ink);
+      }
+      .chip button {
+        border: none; background: transparent; color: var(--sub); cursor: pointer; font-size: 13px;
+        padding: 2px 6px; border-radius: 50%; line-height: 1;
+      }
+      .chip button:hover { background: #e5e7eb; color: var(--ink); }
+
+      /* buttons */
+      .btn {
+        padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff;
+        color: var(--ink); cursor: pointer; font-size: 13px; font-weight: 500;
+      }
+      .btn:hover { background: #f9fafb; }
+      .btn-primary {
+        width: 100%; padding: 13px 16px; border-radius: 10px; border: none;
+        background: var(--blue); color: #fff; cursor: pointer; font-size: 15px; font-weight: 600;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn-primary:hover { background: var(--blue-dark); }
+      .btn-primary[disabled] { opacity: 0.65; cursor: not-allowed; }
+      .copy-btn {
+        border: 1px solid #bfdbfe; background: #eff6ff; color: var(--blue-dark);
+        border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+        flex: none;
+      }
+      .copy-btn:hover { background: #dbeafe; }
+
+      .spinner {
+        width: 15px; height: 15px; border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      /* status / alerts */
+      .alert {
+        margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none;
+      }
+      .alert.show { display: block; }
+      .alert-error { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+      .alert-info { background: #eff6ff; color: var(--blue-dark); border: 1px solid #bfdbfe; }
+      .alert-success { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
+
+      /* result */
+      #resultCard { display: none; }
+      .result-header {
+        display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+      }
+      .result-title { font-size: 16px; font-weight: 700; }
+      .confidence-badge {
+        font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      }
+      .conf-high { background: var(--green-bg); color: var(--green); }
+      .conf-mid { background: var(--amber-bg); color: var(--amber); }
+      .conf-low { background: var(--red-bg); color: var(--red); }
+
+      .subsection { margin-top: 18px; }
+      .subsection:first-child { margin-top: 0; }
+      .subsection-title {
+        font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px;
+        display: flex; align-items: center; gap: 6px;
+      }
+      .kv-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.7; margin-bottom: 4px; }
+      .kv-row .k { flex: none; width: 92px; color: var(--sub); }
+      .kv-row .v { flex: 1; color: var(--ink); }
+      .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag { background: #f1f2f4; color: var(--ink); font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+
+      .opener-box {
+        background: #f8fafc; border-left: 3px solid var(--blue); border-radius: 6px;
+        padding: 10px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      }
+      .opener-text { font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+
+      ul.plain-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: var(--ink); }
+
+      .dodont-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .dodont-grid { grid-template-columns: 1fr; } }
+      .dodont-box { border-radius: 8px; padding: 10px 12px; }
+      .dodont-box.dos { background: var(--green-bg); }
+      .dodont-box.donts { background: var(--red-bg); }
+      .dodont-box .title { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+      .dodont-box.dos .title { color: var(--green); }
+      .dodont-box.donts .title { color: var(--red); }
+      .dodont-box ul { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.7; }
+
+      .risk-box {
+        background: var(--amber-bg); border: 1px solid #fde68a; border-radius: 8px;
+        padding: 10px 12px; font-size: 13px; line-height: 1.7; color: #92400e;
+      }
+
+      .disclaimer-text { color: var(--sub); font-size: 12px; margin-top: 14px; line-height: 1.6; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; white-space: pre-wrap; }
     </style>
   </head>
   <body>
     <div class="container">
       <header>
-        <a href="/" style="display:inline-block; margin-bottom:8px; color:#2563eb; text-decoration:none; font-size:14px;">&larr; 返回首页</a>
+        <a class="back-link" href="/">&larr; 返回首页</a>
         <h1>职场对话画像与交涉建议</h1>
-        <div class="disclaimer">至少上传 5 张职场对话截图；用于即时分析；不保证结果，请遵循职场伦理与合规。</div>
+        <div class="subtitle">至少上传 5 张职场对话截图；用于即时分析；不保证结果，请遵循职场伦理与合规。</div>
       </header>
 
       <div class="card">
-        <div class="row">
-          <div class="label">输入方式（二选一）</div>
-          <label><input type="radio" name="input_mode" value="images" checked /> 上传图片（≥5）</label>
-          <label><input type="radio" name="input_mode" value="text" /> 仅文本</label>
-        </div>
-        <div id="uploadBox" style="margin-top: 12px;">
-          <div class="label">上传职场对话截图（PNG/JPG，单张 ≤10MB，至少 5 张）</div>
-          <input id="fileInput" type="file" accept="image/*" multiple />
-          <div id="preview" class="row" style="margin-top: 12px;"></div>
-        </div>
-        <div id="textBox" style="margin-top: 12px; display:none;">
-          <div class="label">补充文本（仅文本模式必填）</div>
-          <textarea id="extraText" rows="6" style="width:100%;" placeholder="可填写目标背景、对话要点等自由文本"></textarea>
+        <div class="section-heading"><span class="n">1</span>输入内容</div>
+        <div class="field">
+          <div class="segmented" id="modeSwitch">
+            <button type="button" data-mode="images" class="active">上传图片（≥5）</button>
+            <button type="button" data-mode="text">仅文本</button>
+          </div>
         </div>
 
-        <div style="margin-top: 12px;">
-          <div class="label">关系与偏好（选填）</div>
-          <textarea id="relationText" rows="4" style="width:100%;" placeholder="例如：上下级/合作关系；对方风格与偏好、利益关联等"></textarea>
+        <div id="uploadBox" class="field">
+          <div class="dropzone" id="dropzone">
+            <div class="icon">📷</div>
+            <div class="main">点击选择或拖拽图片到此处</div>
+            <div class="sub">支持 PNG / JPG，单张 ≤10MB，至少 5 张</div>
+            <input id="fileInput" type="file" accept="image/*" multiple />
+          </div>
+          <div id="fileCount" class="file-count"></div>
+          <div id="preview" class="thumbs"></div>
         </div>
-        <div class="grid" style="margin-top: 12px;">
-          <div>
+
+        <div id="textBox" class="field" style="display:none;">
+          <div class="label">补充文本（仅文本模式必填）</div>
+          <textarea id="extraText" rows="6" placeholder="可填写目标背景、对话要点等自由文本"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-heading"><span class="n">2</span>场景与目标（选填）</div>
+        <div class="field">
+          <div class="label">关系与偏好</div>
+          <textarea id="relationText" rows="3" placeholder="例如：上下级/合作关系；对方风格与偏好、利益关联等"></textarea>
+        </div>
+        <div class="grid2">
+          <div class="field">
             <div class="label">场景线索</div>
             <select id="stage">
               <option value="">未填写</option>
@@ -61,40 +255,49 @@
               <option value="邮件片段">邮件片段</option>
               <option value="__custom__">创建新场景</option>
             </select>
-            <input id="contextText" type="text" placeholder="请输入新场景名称或描述" style="width:100%; margin-top:8px; display:none;" />
-            <div class="row" style="margin-top:8px;">
-              <button id="saveSceneBtn">保存场景</button>
+            <input id="contextText" type="text" placeholder="请输入新场景名称或描述" style="margin-top:8px; display:none;" />
+            <div style="margin-top:8px;">
+              <button class="btn" id="saveSceneBtn" type="button">保存场景</button>
             </div>
-            <div id="savedScenes" class="row" style="margin-top:8px;"></div>
+            <div id="savedScenes" class="chip-row"></div>
           </div>
-          <div>
+          <div class="field">
             <div class="label">交涉目标（自由文本）</div>
-            <textarea id="goal" rows="3" style="width:100%; resize: both;" placeholder="例如：明确职责与边界、争取项目资源"></textarea>
+            <textarea id="goal" rows="3" placeholder="例如：明确职责与边界、争取项目资源"></textarea>
           </div>
-        </div>
-
-        <div class="actions" style="margin-top: 12px;">
-          <button id="analyzeBtn">提交分析</button>
-          <div id="status" class="disclaimer"></div>
         </div>
       </div>
 
-      <div id="resultCard" class="card" style="display:none;">
-        <div id="summary"></div>
-        <div id="recommendations" style="margin-top: 8px;"></div>
-        <div id="risks" style="margin-top: 8px;"></div>
-        <div id="confidence" class="mono" style="margin-top: 8px;"></div>
-        <div id="disclaimer" class="disclaimer" style="margin-top: 8px;"></div>
+      <div class="card">
+        <button class="btn-primary" id="analyzeBtn" type="button">
+          <span id="analyzeBtnText">提交分析</span>
+        </button>
+        <div id="status" class="alert"></div>
+      </div>
+
+      <div id="resultCard" class="card">
+        <div class="result-header">
+          <div class="result-title">分析结果</div>
+          <div id="confidence" class="confidence-badge" style="display:none;"></div>
+        </div>
+
+        <div id="summary" class="subsection"></div>
+        <div id="recommendations" class="subsection"></div>
+        <div id="risks" class="subsection"></div>
+        <div id="disclaimer" class="disclaimer-text"></div>
       </div>
     </div>
     <script>
-      const uploadBox = document.getElementById('uploadBox');
+      const dropzone = document.getElementById('dropzone');
       const fileInput = document.getElementById('fileInput');
       const preview = document.getElementById('preview');
+      const fileCountEl = document.getElementById('fileCount');
       const extraText = document.getElementById('extraText');
       const textBox = document.getElementById('textBox');
-      const modeRadios = Array.from(document.querySelectorAll('input[name="input_mode"]'));
+      const uploadBox = document.getElementById('uploadBox');
+      const modeSwitch = document.getElementById('modeSwitch');
       const analyzeBtn = document.getElementById('analyzeBtn');
+      const analyzeBtnText = document.getElementById('analyzeBtnText');
       const statusEl = document.getElementById('status');
       const resultCard = document.getElementById('resultCard');
       const summaryEl = document.getElementById('summary');
@@ -107,10 +310,33 @@
       const saveSceneBtn = document.getElementById('saveSceneBtn');
       const relationText = document.getElementById('relationText');
 
+      let currentMode = 'images';
+      let selectedFiles = [];
+
+      function setStatus(msg, type) {
+        statusEl.className = 'alert' + (msg ? ' show' : '') + (type ? ' alert-' + type : '');
+        statusEl.textContent = msg || '';
+      }
+
+      modeSwitch.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.dataset.mode;
+          modeSwitch.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+          if (currentMode === 'images') {
+            uploadBox.style.display = '';
+            textBox.style.display = 'none';
+          } else {
+            uploadBox.style.display = 'none';
+            textBox.style.display = '';
+          }
+        });
+      });
+
       document.getElementById('stage').addEventListener('change', () => {
         const val = document.getElementById('stage').value;
-        document.getElementById('contextText').style.display = val === '__custom__' ? '' : 'none';
+        contextText.style.display = val === '__custom__' ? '' : 'none';
       });
+
       let savedScenes = [];
       function loadSavedScenes() {
         try {
@@ -137,16 +363,17 @@
       function renderSavedScenes() {
         savedScenesEl.innerHTML = '';
         savedScenes.forEach(v => {
-          const wrap = document.createElement('div');
-          wrap.className = 'row';
+          const chip = document.createElement('div');
+          chip.className = 'chip';
           const span = document.createElement('span');
           span.textContent = v;
           const btn = document.createElement('button');
           btn.textContent = '×';
+          btn.type = 'button';
           btn.dataset.value = v;
-          wrap.appendChild(span);
-          wrap.appendChild(btn);
-          savedScenesEl.appendChild(wrap);
+          chip.appendChild(span);
+          chip.appendChild(btn);
+          savedScenesEl.appendChild(chip);
         });
       }
       loadSavedScenes();
@@ -178,51 +405,87 @@
           renderSavedScenes();
         }
       });
-      modeRadios.forEach(r => {
-        r.addEventListener('change', () => {
-          const m = document.querySelector('input[name="input_mode"]:checked').value;
-          if (m === 'images') {
-            uploadBox.style.display = '';
-            textBox.style.display = 'none';
-          } else {
-            uploadBox.style.display = 'none';
-            textBox.style.display = '';
+
+      function fileKey(f) { return f.name + '_' + f.size + '_' + f.lastModified; }
+
+      function addFiles(fileList) {
+        const incoming = Array.from(fileList || []);
+        const existingKeys = new Set(selectedFiles.map(fileKey));
+        incoming.forEach(f => {
+          if (!f.type.startsWith('image/')) return;
+          const key = fileKey(f);
+          if (!existingKeys.has(key)) {
+            selectedFiles.push(f);
+            existingKeys.add(key);
           }
         });
-      });
+        renderPreview();
+      }
 
-      fileInput.addEventListener('change', () => {
+      function removeFile(index) {
+        selectedFiles.splice(index, 1);
+        renderPreview();
+      }
+
+      function renderPreview() {
         preview.innerHTML = '';
-        const files = Array.from(fileInput.files);
-        files.slice(0, 20).forEach(file => {
-          const url = URL.createObjectURL(file);
+        selectedFiles.forEach((file, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'thumb-wrap';
           const img = document.createElement('img');
-          img.src = url;
+          img.src = URL.createObjectURL(file);
           img.className = 'thumb';
-          preview.appendChild(img);
+          const removeBtn = document.createElement('button');
+          removeBtn.className = 'thumb-remove';
+          removeBtn.type = 'button';
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', () => removeFile(idx));
+          wrap.appendChild(img);
+          wrap.appendChild(removeBtn);
+          preview.appendChild(wrap);
         });
+        const n = selectedFiles.length;
+        fileCountEl.textContent = n === 0 ? '' : (n >= 5 ? `已选择 ${n} 张图片` : `已选择 ${n} 张图片，还需至少 ${5 - n} 张`);
+        fileCountEl.className = 'file-count' + (n >= 5 ? ' ok' : '');
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        addFiles(fileInput.files);
+        fileInput.value = '';
+      });
+      ['dragover', 'dragenter'].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'dragend'].forEach(evt => {
+        dropzone.addEventListener(evt, () => dropzone.classList.remove('dragover'));
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        addFiles(e.dataTransfer.files);
       });
 
       analyzeBtn.addEventListener('click', async () => {
-        statusEl.textContent = '正在分析，请稍候...';
+        setStatus('正在分析，请稍候...', 'info');
         analyzeBtn.disabled = true;
+        analyzeBtnText.innerHTML = '<span class="spinner"></span> 正在分析...';
         try {
           const fd = new FormData();
-          const mode = document.querySelector('input[name="input_mode"]:checked').value;
-          const files = Array.from(fileInput.files);
-          if (mode === 'images') {
-            if (files.length < 5) {
-              statusEl.textContent = '请至少选择 5 张图片';
-              analyzeBtn.disabled = false;
+          if (currentMode === 'images') {
+            if (selectedFiles.length < 5) {
+              setStatus('请至少选择 5 张图片', 'error');
               return;
             }
-            files.forEach(f => fd.append('images', f));
+            selectedFiles.forEach(f => fd.append('images', f));
             fd.append('extra_text', '');
           } else {
             const text = (extraText.value || '').trim();
             if (!text) {
-              statusEl.textContent = '请填写文本内容';
-              analyzeBtn.disabled = false;
+              setStatus('请填写文本内容', 'error');
               return;
             }
             fd.append('extra_text', text);
@@ -236,27 +499,38 @@
           const resp = await fetch('/api/analyze', { method: 'POST', body: fd });
           const data = await resp.json().catch(() => ({}));
           if (!resp.ok) {
-            statusEl.textContent = (data && data.error) ? ('分析失败：' + data.error) : ('分析失败：' + resp.status + ' ' + resp.statusText);
+            setStatus((data && data.error) ? ('分析失败：' + data.error) : ('分析失败：' + resp.status + ' ' + resp.statusText), 'error');
             resultCard.style.display = 'none';
             return;
           }
           renderResult(data);
           resultCard.style.display = 'block';
-          statusEl.textContent = '分析完成';
+          resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setStatus('分析完成', 'success');
         } catch (e) {
-          statusEl.textContent = '分析失败';
+          setStatus('分析失败，请检查网络后重试', 'error');
           console.error(e);
         } finally {
           analyzeBtn.disabled = false;
+          analyzeBtnText.textContent = '提交分析';
         }
       });
 
+      function joinOr(arr, fallback) {
+        return Array.isArray(arr) && arr.length ? arr.join('、') : (fallback || '暂无');
+      }
+
+      function listHtml(arr) {
+        if (!Array.isArray(arr) || !arr.length) return '<div class="hint">暂无</div>';
+        return '<ul class="plain-list">' + arr.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>';
+      }
+
       function renderResult(data) {
         if (data.raw) {
+          confidenceEl.style.display = 'none';
           summaryEl.innerHTML = '<div class="mono">' + escapeHtml(data.raw) + '</div>';
           recommendationsEl.innerHTML = '';
           risksEl.innerHTML = '';
-          confidenceEl.textContent = '';
           disclaimerEl.textContent = '';
           return;
         }
@@ -266,35 +540,54 @@
         const conf = data.confidence;
         const disc = data.disclaimer;
 
+        if (typeof conf === 'number') {
+          confidenceEl.style.display = '';
+          confidenceEl.textContent = '置信度 ' + Math.round(conf * 100) + '%';
+          confidenceEl.className = 'confidence-badge ' + (conf >= 0.7 ? 'conf-high' : conf >= 0.4 ? 'conf-mid' : 'conf-low');
+        } else {
+          confidenceEl.style.display = 'none';
+        }
+
         summaryEl.innerHTML = [
-          '<div><strong>画像摘要</strong></div>',
-          '<div>角色与倾向：' + (Array.isArray(s.traits) ? s.traits.join('、') : '-') + '</div>',
-          '<div>关注点与诉求：' + (Array.isArray(s.interests) ? s.interests.join('、') : '-') + '</div>',
-          '<div>沟通风格：' + (s.communication_style || '-') + '</div>',
-          '<div>职场价值与优先级：' + (Array.isArray(s.values) ? s.values.join('、') : '-') + '</div>'
+          '<div class="subsection-title">🧭 画像摘要</div>',
+          '<div class="kv-row"><div class="k">角色与倾向</div><div class="v"><div class="tag-list">' + (Array.isArray(s.traits) && s.traits.length ? s.traits.map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('') : '<span class="hint">暂无</span>') + '</div></div></div>',
+          '<div class="kv-row"><div class="k">关注点与诉求</div><div class="v"><div class="tag-list">' + (Array.isArray(s.interests) && s.interests.length ? s.interests.map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('') : '<span class="hint">暂无</span>') + '</div></div></div>',
+          '<div class="kv-row"><div class="k">沟通风格</div><div class="v">' + escapeHtml(s.communication_style || '暂无') + '</div></div>',
+          '<div class="kv-row"><div class="k">价值与优先级</div><div class="v"><div class="tag-list">' + (Array.isArray(s.values) && s.values.length ? s.values.map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('') : '<span class="hint">暂无</span>') + '</div></div></div>'
         ].join('');
 
         const opener = Array.isArray(r.openers) && r.openers[0] ? r.openers[0] : '';
         const openerHtml = opener
-          ? '<div style="margin-top:6px;"><strong>开场与关键措辞</strong></div><div class="row"><div class="mono">' + escapeHtml(opener) + '</div><button class="copy" onclick="copyText(\'' + escapeJs(opener) + '\')">复制</button></div>'
+          ? '<div style="margin-bottom:10px;"><div class="opener-box"><div class="opener-text">' + escapeHtml(opener) + '</div><button class="copy-btn" onclick="copyText(\'' + escapeJs(opener) + '\', this)">复制</button></div></div>'
           : '';
 
         recommendationsEl.innerHTML = [
-          '<div><strong>交涉建议</strong></div>',
+          '<div class="subsection-title">💬 交涉建议</div>',
           openerHtml,
-          '<div style="margin-top:6px;">议题：' + (Array.isArray(r.topics) ? r.topics.join('、') : '-') + '</div>',
-          '<div>行动建议：' + (Array.isArray(r.activities) ? r.activities.join('、') : '-') + '</div>',
-          '<div>应做：' + (Array.isArray(r.dos) ? r.dos.join('、') : '-') + '</div>',
-          '<div>不宜：' + (Array.isArray(r.donts) ? r.donts.join('、') : '-') + '</div>'
+          '<div style="margin-bottom:8px;"><div class="label" style="margin-bottom:4px;">议题</div>' + listHtml(r.topics) + '</div>',
+          '<div style="margin-bottom:10px;"><div class="label" style="margin-bottom:4px;">行动建议</div>' + listHtml(r.activities) + '</div>',
+          '<div class="dodont-grid">',
+          '<div class="dodont-box dos"><div class="title">✔ 应做</div>' + (Array.isArray(r.dos) && r.dos.length ? '<ul>' + r.dos.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>' : '<div class="hint">暂无</div>') + '</div>',
+          '<div class="dodont-box donts"><div class="title">✘ 不宜</div>' + (Array.isArray(r.donts) && r.donts.length ? '<ul>' + r.donts.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>' : '<div class="hint">暂无</div>') + '</div>',
+          '</div>'
         ].join('');
 
-        risksEl.innerHTML = '<div><strong>风险提示</strong></div><div>' + (Array.isArray(risks) ? risks.join('、') : '-') + '</div>';
-        confidenceEl.textContent = typeof conf === 'number' ? ('置信度：' + conf.toFixed(2)) : '';
+        risksEl.innerHTML = [
+          '<div class="subsection-title">⚠️ 风险提示</div>',
+          '<div class="risk-box">' + (Array.isArray(risks) && risks.length ? escapeHtml(risks.join('；')) : '暂无') + '</div>'
+        ].join('');
+
         disclaimerEl.textContent = disc || '建议仅供参考，请遵循职场伦理与合规';
       }
 
-      function copyText(text) {
-        navigator.clipboard.writeText(text).catch(() => {});
+      function copyText(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (btn) {
+            const original = btn.textContent;
+            btn.textContent = '已复制';
+            setTimeout(() => { btn.textContent = original; }, 1500);
+          }
+        }).catch(() => {});
       }
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
