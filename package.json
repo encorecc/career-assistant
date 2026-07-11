@@ -1,8 +1,8 @@
 {
-  "name": "doubao-h5-analyzer",
+  "name": "comms-assistant",
   "version": "0.1.0",
   "private": true,
-  "description": "单页H5：上传朋友圈截图，调用豆包（Ark Responses API）生成画像与关系建议",
+  "description": "单页H5：上传对话截图，调用豆包（Ark Responses API）生成画像与沟通建议",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
